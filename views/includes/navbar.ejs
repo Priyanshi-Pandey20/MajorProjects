@@ -1,0 +1,119 @@
+<style>
+    .theme-toggle i {
+        color: #555;
+        font-size: 1.2rem;
+        margin-left: 5px;
+        transition: color 0.3s;
+    }
+
+    .dark-mode .theme-toggle {
+        color: #ffd43b;
+    }
+
+    .search-btn {
+        background-color: #fe424d;
+        color: white;
+        border-radius: 25px;
+        padding: 0 1rem 0 1rem;
+    }
+
+    .search-btn:hover {
+        background-color: #fe424d;
+        color: white;
+    }
+
+    .search-btn i {
+        display: inline;
+        margin-right: 0.5rem;
+    }
+
+    .search-inp {
+        border-radius: 25px;
+        padding: 0.5rem 3rem 0.5rem 3rem;
+        font-size: 1rem;
+    }
+
+    .nav-link i.fa-bell {
+        color: #333;
+        transition: color 0.3s ease;
+        margin-left: 1.5rem;
+    }
+
+    .nav-link i.fa-bell:hover {
+        color: #fe424d;
+
+    }
+
+    .badge {
+        font-weight: 500;
+        box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);
+
+    }
+</style>
+
+<body>
+    <nav class="navbar navbar-expand-md bg-body-light  border-bottom sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav">
+                    <a class="nav-link" href="/listings">Explore</a>
+
+                </div>
+                <a class="nav-link position-relative" href="#">
+                    <i class="fa-regular fa-bell fs-5"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                        style="font-size: 0.6rem;">4</span>
+                </a>
+
+                <div class="navbar-nav ms-auto">
+                    <form class="d-flex" role="search" action="/listings" method="GET">
+                        <input class="form-control me-2 search-inp" type="search" name="q"
+                            placeholder="Search destinations" />
+                        <button class="btn search-btn" type="submit"><i
+                                class="fa-solid fa-magnifying-glass"></i>Search</button>
+                    </form>
+                </div>
+
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link d-flex align-items-center" href="/listings/new">
+                        <span>Airbnb your home</span>
+                    </a>
+                    <% if(!currUser){ %>
+                        <a class="nav-link " href="/signup"><i
+                                class="fa-solid fa-right-to-bracket"></i><b>SignUp</b></a>
+                        <a class="nav-link" href="/login"><b>Login</b></a>
+                        <% } %>
+                            <% if(currUser){ %>
+                                <a class="nav-link" href="/logout"><i class="fa-solid fa-right-from-bracket"></i>Log
+                                    out</a>
+                                <% } %>
+                </div>
+            </div>
+    </nav>
+</body>
+<script>
+    document.querySelector('.fa-bell').addEventListener('click', () => {
+        let existingAlert = document.querySelector('.notification-alert');
+        if (existingAlert) {
+            existingAlert.remove();
+        }
+        let alertDiv = document.createElement('div');
+        alertDiv.className = "alert alert-primary notification-alert";
+        alertDiv.role = "alert";
+        alertDiv.textContent = "🔔 No new notifications yet!";
+
+        alertDiv.style.position = "fixed";
+        alertDiv.style.top = "80px";
+        alertDiv.style.right = "20px";
+        alertDiv.style.zIndex = "9999";
+        alertDiv.style.transition = "all 0.3s ease";
+        document.body.appendChild(alertDiv);
+        setTimeout(() => {
+            alertDiv.remove();
+        }, 3000);
+    });
+</script>
