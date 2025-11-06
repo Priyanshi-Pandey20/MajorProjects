@@ -72,7 +72,7 @@ main()
 
 async function main() {
   try {
-    await mongoose.connect(dbUrl);
+    mongoose.connect(dbUrl);  
     console.log("✅ Connected to MongoDB");
   } catch (err) {
     console.error("❌ MongoDB Connection Error:", err);
@@ -80,7 +80,7 @@ async function main() {
 }
 
 app.set("view engine", "ejs");
-app.set("views", path.join(process.cwd(), "views"));
+app.set("views", path.join(__dirname, "/views"));
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
@@ -104,3 +104,5 @@ app.use((err, req, res, next) => {
 app.listen(8080, () => {
   console.log("server is listening to port 8080");
 });
+
+
